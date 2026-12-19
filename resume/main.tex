@@ -64,13 +64,27 @@
 \newcommand{\ngdpapertitle}{Beyond Direction: The Sample Cost of a Natural Gradient Step}
 
 % One publication: title and venue on the first row, authors and link on the
-% second, then a one-sentence summary.
+% second, then a one-sentence summary. Each row is measured on its own. When
+% its two parts fit on one line (with at least 1em between them) they share
+% it. When they do not, for example with a longer status set by a variant
+% entry point, the right-hand part moves to its own right-aligned line instead
+% of running past the margin, and the other row is unaffected.
+\newsavebox{\pubrowleft}
+\newsavebox{\pubrowright}
+\newcommand{\pubrow}[2]{%
+  \sbox{\pubrowleft}{#1}\sbox{\pubrowright}{#2}%
+  \ifdim\dimexpr\wd\pubrowleft+\wd\pubrowright+1em\relax>\textwidth
+    \parbox[t]{\textwidth}{\strut\usebox{\pubrowleft}\par
+      \strut\hfill\usebox{\pubrowright}}%
+  \else
+    \makebox[\textwidth][s]{\usebox{\pubrowleft}\hskip 1em plus 1fill\relax\usebox{\pubrowright}}%
+  \fi}
 \newcommand{\pubentry}[5]{%
   \Needspace{3\baselineskip}%
-  \noindent\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-    \textit{#1} & #2\\
-    #3 & #4
-  \end{tabular*}\par\nointerlineskip\vspace{1.5pt}%
+  \noindent\begin{tabular}{@{}l@{}}
+    \pubrow{\textit{#1}}{#2}\\
+    \pubrow{#3}{#4}
+  \end{tabular}\par\nointerlineskip\vspace{1.5pt}%
   \noindent #5\par\addvspace{\pubentrysep}}
 \newlength{\pubentrysep}
 \setlength{\pubentrysep}{.3em}
