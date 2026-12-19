@@ -16,13 +16,16 @@
   {\href{https://1ssb.github.io/Flat_Lands/}{Project}}%
   {Benchmarks single-view floor-map completion and layout uncertainty using 270,575 indoor observations.}
 
-% The status below is set by \matterdoorpublicationstatus so that a variant
-% entry point (for example main-tro-accepted.tex) can override it.
-\providecommand{\matterdoorpublicationstatus}{Under review}
+% MatterDoor is listed as the RSS 2026 workshop paper, with no further status.
+% A variant entry point can still define \matterdoorpublicationstatus before
+% loading main.tex; a non-empty value is shown ahead of the arXiv link.
+\providecommand{\matterdoorpublicationstatus}{}
 \pubentry{MatterDoor: Sampling Zero-shot Spatio\mbox{-}semantic Priors using Generative Models}%
   {RSS 2026 Workshop (FM4RoboPlan)}%
   {\textbf{Subhransu S.\ Bhattacharjee}, Hao Lu, Dylan Campbell and Rahul Shome}%
-  {\matterdoorpublicationstatus{} \textbar{} \href{https://arxiv.org/abs/2510.11014}{arXiv:2510.11014}}%
+  {\if\relax\detokenize\expandafter{\matterdoorpublicationstatus}\relax\else
+     \matterdoorpublicationstatus{} \textbar{} \fi
+   \href{https://arxiv.org/abs/2510.11014}{arXiv:2510.11014}}%
   {Samples plausible room layouts from partial views to plan paths toward unseen objects.}
 
 \pubentry{Rubix: Global Correspondence-Free Point Set Alignment through Assignment Geometry}%
