@@ -18,13 +18,15 @@
 
 % MatterDoor is listed as the RSS 2026 workshop paper, with no further status.
 % A variant entry point can still define \matterdoorpublicationstatus before
-% loading main.tex; a non-empty value is shown ahead of the arXiv link.
+% loading main.tex; a non-empty value is shown ahead of the links. "Paper" is
+% the published workshop version on OpenReview; the arXiv link is the preprint.
 \providecommand{\matterdoorpublicationstatus}{}
 \pubentry{MatterDoor: Sampling Zero-shot Spatio\mbox{-}semantic Priors using Generative Models}%
   {RSS 2026 Workshop (FM4RoboPlan)}%
   {\textbf{Subhransu S.\ Bhattacharjee}, Hao Lu, Dylan Campbell and Rahul Shome}%
   {\if\relax\detokenize\expandafter{\matterdoorpublicationstatus}\relax\else
      \matterdoorpublicationstatus{} \textbar{} \fi
+   \href{https://openreview.net/pdf?id=WIfD3UBuWv}{Paper} \textbar{}
    \href{https://arxiv.org/abs/2510.11014}{arXiv:2510.11014}}%
   {Samples plausible room layouts from partial views to plan paths toward unseen objects.}
 
