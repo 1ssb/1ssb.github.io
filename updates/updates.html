@@ -127,14 +127,16 @@
   </style>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
+      // Declared outside the try block so the rendering code below can use them.
+      const main = document.querySelector('main');
+      const grouped = {};
+
       try {
         const res = await fetch('./updates.json');
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);
         }
         const updates = await res.json();
-        const main = document.querySelector('main');
-        const grouped = {};
 
         // Group updates by year
         updates.forEach(({ year, text, link }) => {
@@ -143,7 +145,6 @@
         });
       } catch (error) {
         console.error('Error loading updates:', error);
-        const main = document.querySelector('main');
         main.innerHTML = `
           <div class="year-card" style="background: #ffebeb;">
             <div class="year-title">Error Loading Updates</div>
