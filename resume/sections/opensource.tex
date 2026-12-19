@@ -1,7 +1,15 @@
 \section{Open-Source Research \& Software}
 
 {\small
-\textbf{TorchKAN} --- Independent PyTorch implementation of Kolmogorov--Arnold Networks with spline, Legendre (KAL-Net), Chebyshev (KAC-Net), and convolutional (KANvolver) variants; classification and regression experiments, CUDA execution, post-training quantisation, and Integrated-Gradients interpretability. Sole maintainer. \href{https://1ssb.github.io/torchkan/}{Project Site} \textbar{} \href{https://github.com/1ssb/torchkan}{Code}\\[2pt]
-\textbf{Mangroves} --- Python package for depth-based hierarchical data management: type-aware ingestion, dynamic attribute access, result caching, and CPU--GPU tensor movement for episodic training pipelines. Sole author; maintenance-only. \href{https://1ssb.github.io/mangroves/}{Project Site} \textbar{} \href{https://github.com/1ssb/mangroves}{Code}\\[2pt]
-\textbf{TuringTree} --- Vectorless, reasoning-based RAG running fully on-device (Ollama + Qwen) with 0--100 confidence scoring and abstention; tests, CI, and a tagged release. Co-developed by a four-person team during the Microsoft Global Intern Hackathon. \href{https://1ssb.github.io/TuringTree/}{Project Site} \textbar{} \href{https://github.com/1ssb/TuringTree}{Code}
+\projectentry{TorchKAN}{GPU neural-network experiments}%
+  {\href{https://1ssb.github.io/torchkan/}{Project} \textbar{} \href{https://github.com/1ssb/torchkan}{Code}}%
+  {Built and maintain a PyTorch implementation of Kolmogorov--Arnold networks with spline, Legendre, Chebyshev and convolutional variants. Supports CUDA training, post-training quantisation and Integrated Gradients.}
+
+\projectentry{Mangroves}{PyTorch data management}%
+  {\href{https://1ssb.github.io/mangroves/}{Project} \textbar{} \href{https://github.com/1ssb/mangroves}{Code}}%
+  {Sole author of a Python package for typed, hierarchical data ingestion in training pipelines, with result caching and explicit CPU--GPU tensor transfer.}
+
+\projectentry{TuringTree}{On-device document retrieval}%
+  {\href{https://1ssb.github.io/TuringTree/}{Project} \textbar{} \href{https://github.com/1ssb/TuringTree}{Code}}%
+  {Co-built a local RAG system in a four-person Microsoft hackathon team. It searches a document tree without a vector database and uses Ollama/Qwen to answer with citations, a confidence score or abstention.}
 }

@@ -1,32 +1,47 @@
-\section{Selected Publications}
+\section{Select Publications and Preprints}
+
+% Status labels are deliberately literal: a venue name alone means published or
+% accepted there, "Submitted to" means under review, and "arXiv preprint" means
+% the paper has not been sent to a venue. Papers not sent anywhere stay last.
 {\small
-\enlargethispage{2.2\baselineskip}
+\pubentry{Believing is Seeing: Unobserved Object Detection using Generative Models}%
+  {CVPR 2025 proceedings}%
+  {\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell and Rahul Shome}%
+  {\href{https://1ssb.github.io/UOD/}{Project}}%
+  {Uses generative models to infer objects outside a single camera view in 2D, 2.5D, and 3D.}
 
-\Needspace{5\baselineskip}
-\cvitem{\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell \& Rahul Shome}{\textit{Believing is Seeing: Unobserved Object Detection using Generative Models}. \textit{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2025, Nashville, Tennessee, USA. \href{https://1ssb.github.io/UOD/}{Project Page}.
-\\ \textit{Defines 2D, 2.5D, and 3D unobserved object detection from a single RGB view with diffusion/VLM pipelines and tailored metrics; the 3D-diffusion method outperforms all applicable methods, including an in-frustum oracle, on the 3D task.}
-}
+\pubentry{FlatLands: Indoor Floormap Completion from a Single Egocentric View}%
+  {ICLR 2027}%
+  {\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell and Rahul Shome}%
+  {\href{https://1ssb.github.io/Flat_Lands/}{Project}}%
+  {Benchmarks single-view floor-map completion and layout uncertainty using 270,575 indoor observations.}
 
-\Needspace{4\baselineskip}
-\cvitem{\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell \& Rahul Shome}{\textit{FlatLands: Generative Floormap Completion From a Single Egocentric View}. \textit{European Conference on Computer Vision (ECCV)}, 2026, Malmö, Sweden. Springer. \href{https://1ssb.github.io/Flat_Lands/}{Project Page}.
-\\ \textit{Releases FlatLands: 270,575 observations from 17,656 real metric indoor scenes across six datasets.}
-\\ \textit{Compares 11 methods, showing stochastic generators improve completion fidelity and capture layout uncertainty.}
-}
+% The status below is set by \matterdoorpublicationstatus so that a variant
+% entry point (for example main-tro-accepted.tex) can override it.
+\providecommand{\matterdoorpublicationstatus}{Under review}
+\pubentry{MatterDoor: Sampling Zero-shot Spatio\mbox{-}semantic Priors using Generative Models}%
+  {RSS 2026 Workshop (FM4RoboPlan)}%
+  {\textbf{Subhransu S.\ Bhattacharjee}, Hao Lu, Dylan Campbell and Rahul Shome}%
+  {\matterdoorpublicationstatus{} \textbar{} \href{https://arxiv.org/abs/2510.11014}{arXiv:2510.11014}}%
+  {Samples plausible room layouts from partial views to plan paths toward unseen objects.}
 
-\Needspace{6\baselineskip}
-\cvitem{\textbf{Subhransu S.\ Bhattacharjee}, Hao Lu, Dylan Campbell \& Rahul Shome}{\textit{MatterDoor: Sampling Zero-shot Spatio\mbox{-}semantic Priors using Generative Models}. \textit{arXiv:2510.11014}, 2025. Under review; presented at the 2026 Robotics: Science and Systems FM4RoboPlan workshop in Sydney. \href{https://arxiv.org/pdf/2510.11014}{Preprint}.
-\\
-\textit{Samples environment priors from partial observations using pretrained generative models.}
-\\
-\textit{Produces RGB-D point-cloud hypotheses for occupancy, target semantics, and configuration-space planning.}
-}
+\pubentry{Rubix: Global Correspondence-Free Point Set Alignment through Assignment Geometry}%
+  {Submitted to CVPR 2027}%
+  {\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell and Rahul Shome}%
+  {\href{https://arxiv.org/abs/2610.10408}{arXiv:2610.10408}}%
+  {Proves a sharp $n(n-1)$ bound that answers Rote's open rotation-assignment problem; exact global planar alignment in $O(n^5)$ operations.}
 
-\Needspace{5\baselineskip}
-\cvitem{\textbf{Subhransu S.\ Bhattacharjee} \& Ian Petersen}{\textit{Analysis of the Whiplash Gradient Descent Dynamics}. \textit{Asian Journal of Control} (Special Issue), Wiley, 2023. DOI: \href{https://onlinelibrary.wiley.com/doi/10.1002/asjc.3153}{10.1002/asjc.3153}.
-\\
-\textit{Introduces a closed-loop inertial optimiser with adaptive damping, deterministic saddle-point escape, and symplectic Lyapunov convergence analysis.}
-\textit{Establishes polynomial and exponential convergence rates for adaptive inertial gradient dynamics. \href{https://github.com/1ssb/Whiplash}{Code}.}
-\\
-\textit{Conference papers: ASCC 2022, Jeju Island (\href{https://doi.org/10.23919/ASCC56756.2022.9828104}{DOI}); ANZCC 2021, Gold Coast (\href{https://doi.org/10.1109/ANZCC53563.2021.9628258}{DOI}).}
-}
+\pubentry{MomentPnP: Correspondence-Free Camera Pose Estimation by Matching Moments}%
+  {Submitted to CVPR 2027}%
+  {\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell and Rahul Shome}%
+  {\href{https://arxiv.org/abs/2611.20797}{arXiv:2611.20797}}%
+  {Estimates camera pose without 2D--3D matches; cuts median rotation error by 5--170$\times$ versus the best learned baseline.}
+
+% Not sent to any venue: arXiv preprint only. \ngdpapertitle is defined once in
+% main.tex.
+\pubentry{\ngdpapertitle}%
+  {arXiv preprint}%
+  {\textbf{Subhransu S.\ Bhattacharjee}, Dylan Campbell and Rahul Shome}%
+  {\href{https://arxiv.org/abs/2609.33499}{arXiv:2609.33499}}%
+  {Proves tight worst-case sample bounds for a near-optimal step under a KL budget, even given the exact natural-gradient direction.}
 }

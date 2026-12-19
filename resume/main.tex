@@ -23,7 +23,7 @@
 \usepackage{multicol}
 \usepackage{amsmath}
 \usepackage{verbatim}
-\usepackage[hmargin=1.35cm, vmargin=0.5in]{geometry}
+\usepackage[hmargin=1.35cm, vmargin=0.45in]{geometry}
 \usepackage{comment}
 \usepackage{float, multirow}
 \usepackage{xcolor}
@@ -57,15 +57,52 @@
 \newcommand{\summary}{%
   \section{Professional Summary}%
   {\small
-   \textbf{Target roles:} Applied Scientist; Research Scientist; Machine Learning Engineer; Research Engineer; Quantitative Researcher.\\
-   \textbf{Profile:} AI PhD candidate with industry experience in LLM evaluation, retrieval-augmented generation (RAG), quantitative machine learning, and information retrieval at Microsoft, Optiver, and JPMorgan. First author of CVPR 2025 and ECCV 2026 papers in generative modelling, computer vision, 3D scene understanding, and uncertainty estimation.\par}%
+   AI PhD candidate at ANU working across quantitative research, statistical machine learning and GPU-accelerated deep learning. First-author papers at CVPR 2025 and ICLR 2027, with further work on optimisation theory and computational geometry. At Optiver, developed a neural classifier for Korean retail order flow and backtested a separate statistical-arbitrage strategy for Hong Kong. Built financial document retrieval at JPMorgan and LLM evaluation at Microsoft. Technical strengths include PyTorch, CUDA, Triton, multi-GPU training and inference profiling.\par}%
 }
 
+% Title of the natural-gradient paper (arXiv:2609.33499), stated once.
+\newcommand{\ngdpapertitle}{Beyond Direction: The Sample Cost of a Natural Gradient Step}
+
+% One publication: title and venue on the first row, authors and link on the
+% second, then a one-sentence summary.
+\newcommand{\pubentry}[5]{%
+  \Needspace{3\baselineskip}%
+  \noindent\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textit{#1} & #2\\
+    #3 & #4
+  \end{tabular*}\par\nointerlineskip\vspace{1.5pt}%
+  \noindent #5\par\addvspace{\pubentrysep}}
+\newlength{\pubentrysep}
+\setlength{\pubentrysep}{.3em}
+
+% One open-source project: name and kind on the left, links on the right.
+\newcommand{\projectentry}[4]{%
+  \Needspace{3\baselineskip}%
+  \noindent\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textit{#1} \textbar{} \textit{#2} & #3
+  \end{tabular*}\par\nointerlineskip\vspace{1.5pt}%
+  \noindent #4\par\addvspace{\pubentrysep}}
+
+% Section spacing. moderncv puts 2.5ex above and 1ex below every heading. The
+% wrapper below takes a fixed amount off each without touching moderncv's own
+% definition, so it does not depend on the installed moderncv version. These
+% two lengths, with \pubentrysep, are the only vertical tuning in the document.
+\newlength{\resumesectrimabove}\setlength{\resumesectrimabove}{1.6ex}
+\newlength{\resumesectrimbelow}\setlength{\resumesectrimbelow}{.7ex}
+\let\resumebasesection\section
+\renewcommand{\section}[1]{%
+  \par\vspace{-\resumesectrimabove}\vspace{0pt}%
+  \resumebasesection{#1}%
+  \vspace{-\resumesectrimbelow}}
+
+% Dates sit in a bold slot of \cventry; set them at normal weight.
+\newcommand{\cvdate}[1]{{\mdseries #1}}
+
 \newlist{awards}{description}{1}
-\setlist[awards]{leftmargin=2.6cm,labelsep=0.8em,itemsep=0pt,topsep=0pt,parsep=0pt}
+\setlist[awards]{font=\normalfont,leftmargin=2.6cm,labelsep=0.8em,itemsep=0pt,topsep=0pt,parsep=0pt}
 \setlist[itemize]{leftmargin=*,itemsep=0pt,parsep=0pt,topsep=0pt,label={-}}
 
-\newcommand{\awardyearline}[2]{\item[\textbf{#1}] #2}
+\newcommand{\awardyearline}[2]{\item[#1] #2}
 
 \setlength{\emergencystretch}{3em}
 \tolerance=1000
@@ -78,7 +115,7 @@
   pdfsubject={Resume},
   pdfkeywords={\resumekeywords}
 }
-\vspace{-2em}
+\vspace{-2.3em}
 \summary%
 {\small
 \input{sections/education}
