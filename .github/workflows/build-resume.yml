@@ -1,6 +1,6 @@
 name: Build resume PDF
 
-# Rebuild resume/Resume.pdf whenever the LaTeX sources change. latexmk runs
+# Rebuild resume/Subhransu_Bhattacharjee_PhD_Resume.pdf whenever the LaTeX sources change. latexmk runs
 # every xelatex pass (references, layout) it needs in one invocation, so there
 # is no manual double-compile and the committed PDF always matches the sources.
 on:
@@ -33,20 +33,20 @@ jobs:
             texlive-fonts-recommended texlive-fonts-extra texlive-lang-english \
             lmodern latexmk
 
-      - name: Build Resume.pdf
+      - name: Build Subhransu_Bhattacharjee_PhD_Resume.pdf
         working-directory: resume
         # latexmk runs xelatex as many times as the document needs (refs, layout)
-        # in a single invocation, and -jobname writes Resume.pdf directly.
-        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname=Resume main.tex
+        # in a single invocation, and -jobname writes Subhransu_Bhattacharjee_PhD_Resume.pdf directly.
+        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname=Subhransu_Bhattacharjee_PhD_Resume main.tex
 
       - name: Commit the PDF if it changed
         run: |
-          if git diff --quiet -- resume/Resume.pdf; then
-            echo "Resume.pdf unchanged — nothing to commit."
+          if git diff --quiet -- resume/Subhransu_Bhattacharjee_PhD_Resume.pdf; then
+            echo "Subhransu_Bhattacharjee_PhD_Resume.pdf unchanged — nothing to commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add resume/Resume.pdf
-            git commit -m "ci: rebuild Resume.pdf"
+            git add resume/Subhransu_Bhattacharjee_PhD_Resume.pdf
+            git commit -m "ci: rebuild Subhransu_Bhattacharjee_PhD_Resume.pdf"
             git push
           fi
