@@ -37,16 +37,18 @@ jobs:
         working-directory: resume
         # latexmk runs xelatex as many times as the document needs (refs, layout)
         # in a single invocation, and -jobname writes Subhransu_Bhattacharjee_PhD_Resume.pdf directly.
-        run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname=Subhransu_Bhattacharjee_PhD_Resume main.tex
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname=Subhransu_Bhattacharjee_PhD_Resume main.tex
+          cp Subhransu_Bhattacharjee_PhD_Resume.pdf Resume.pdf
 
       - name: Commit the PDF if it changed
         run: |
-          if git diff --quiet -- resume/Subhransu_Bhattacharjee_PhD_Resume.pdf; then
+          if git diff --quiet -- resume/Subhransu_Bhattacharjee_PhD_Resume.pdf resume/Resume.pdf; then
             echo "Subhransu_Bhattacharjee_PhD_Resume.pdf unchanged — nothing to commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add resume/Subhransu_Bhattacharjee_PhD_Resume.pdf
+            git add resume/Subhransu_Bhattacharjee_PhD_Resume.pdf resume/Resume.pdf
             git commit -m "ci: rebuild Subhransu_Bhattacharjee_PhD_Resume.pdf"
             git push
           fi
